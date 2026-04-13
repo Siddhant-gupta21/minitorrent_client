@@ -12,7 +12,21 @@ namespace MiniTorrent
     {
         static async Task Main(string[] args)
         {
-            var data = File.ReadAllBytes("sampleTorrents/debian-13.4.0-amd64-netinst.iso.torrent");
+            if (args.Length == 0)
+            {
+                Console.WriteLine("Usage: dotnet run -- <torrent-file-path>");
+                return;
+            }
+
+            string torrentFilePath = args[0];
+
+            if (!File.Exists(torrentFilePath))
+            {
+                Console.WriteLine($"Error: File not found: {torrentFilePath}");
+                return;
+            }
+
+            var data = File.ReadAllBytes(torrentFilePath);
 
             var parser = new BencodeParser(data);
 
